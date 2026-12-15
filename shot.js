@@ -43,7 +43,8 @@
   #shotRoot .c.fri .pas{color:#16a34a}
   #shotRoot .tm{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:32px;font-weight:700;color:#16a34a;line-height:1.05}
   #shotRoot .tm small{font-size:17px;font-weight:600;color:#64748b;text-transform:uppercase}
-  #shotRoot .hj{margin-left:auto;font-size:40px;font-weight:700;color:#dc2626;line-height:1}
+  #shotRoot .hj{display:flex;align-items:baseline;gap:8px;margin-left:auto;font-size:40px;font-weight:700;color:#dc2626;line-height:1}
+  #shotRoot .hj small{font-size:17px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
   #shotRoot .sl{display:grid;grid-template-columns:104px 1fr 1fr;gap:6px;align-items:stretch}
   #shotRoot .im,#shotRoot .mu{border-radius:9px;padding:4px 8px;font-size:24px;font-weight:600;display:flex;align-items:center;word-break:break-word}
   #shotRoot .im{background:#c6efd3}
@@ -77,7 +78,7 @@
       const d = parse(tgl), items = by[tgl];
       const fri = col === 4 ? ' fri' : '';
       let hj = '';
-      try{ hj = arab(hijri(d).d); }catch(e){}
+      try{ const h = hijri(d); hj = `<small>${BULAN_H[h.m-1]}</small>${arab(h.d)}`; }catch(e){}
       const num = `<b>${d.getDate()}</b><span class="pas">${pasaran(d)}</span>`;
       const hjH = `<span class="hj">${hj}</span>`;
       if(!items) return `<div class="c off${fri}"><div class="dh">${num}${hjH}</div><div class="lb">Tidak ada jadwal</div></div>`;

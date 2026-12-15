@@ -60,9 +60,10 @@ main{padding:10px 12px 24px;width:100%}
 .ch{display:flex;align-items:center;gap:6px}
 .ch b{font-size:24px;font-weight:800;color:var(--txt);line-height:1}
 .cell.fri:not(.libur) .ch b{color:var(--green)}
-.ch .hj{margin-left:auto;font-size:17px;font-weight:700;color:var(--red);line-height:1}
+.ch .hj{display:flex;align-items:baseline;gap:5px;margin-left:auto;font-size:17px;font-weight:700;color:var(--red);line-height:1}
 .ch .tag{margin-left:auto;background:var(--orange);color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 8px;order:2}
 .ch .tag + .hj{margin-left:6px}
+.ch .hj small{font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
 .pas{font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--red)}
 .cell.fri .pas{color:var(--green)}
 .d-mob{display:none}

@@ -122,10 +122,10 @@ async function render(){
     if(!tgl) return '<div class="cell blank"></div>';
     const d = parse(tgl), items = by[tgl];
     let hj = '';
-    try{ hj = hijri(d).d; }catch(e){}
+    try{ hj = hijri(d); }catch(e){}
     const num = `<b>${d.getDate()}</b>`;
     const info = `<span class="pas">${pasaran(d)}</span>`;
-    const hjHtml = hj ? `<span class="hj">${arab(hj)}</span>` : '';
+    const hjHtml = hj ? `<span class="hj"><small>${BULAN_H[hj.m-1]}</small>${arab(hj.d)}</span>` : '';
     const mob = `<span class="d-mob">${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]}</span>`;
     const fri = col === 4 ? ' fri' : '';
     if(!items) return `<div class="cell libur${fri}"><div class="ch">${num}${mob}${info}${hjHtml}</div><span class="lb">Tidak ada jadwal</span></div>`;
