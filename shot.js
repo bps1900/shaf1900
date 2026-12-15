@@ -17,6 +17,7 @@
   #shotRoot .s-brand{display:flex;align-items:center;gap:22px}
   #shotRoot .s-brand img{height:80px;width:auto;flex:none}
   #shotRoot .s-top h1{font-size:46px;font-weight:800}
+  #shotRoot .s-url{font-size:40px;font-weight:800;color:#fde68a;margin-left:12px}
   #shotRoot .s-leg{display:flex;gap:26px;font-size:28px;font-weight:600}
   #shotRoot .s-leg i{display:inline-block;width:28px;height:28px;border-radius:8px;margin-right:10px;vertical-align:-4px}
   #shotRoot .s-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px}
@@ -87,7 +88,7 @@
       return `<div class="c${fri}"><div class="dh">${num}${hjH}</div>${names}</div>`;
     };
     const weeks = susunMinggu(key).map(w => `<div class="s-wk">${w.map((t,i) => cell(t,i)).join('')}</div>`).join('');
-    return `<div class="s-top"><div class="s-brand"><img src="icon.png" alt="" onerror="this.style.display='none'"><h1>Jadwal Petugas Mushola Asyakirin</h1></div>` +
+    return `<div class="s-top"><div class="s-brand"><img src="icon.png" alt="" onerror="this.style.display='none'"><h1>Jadwal Petugas Mushola Asyakirin</h1><span class="s-url">s.bps.go.id/shaf1900</span></div>` +
       `<div class="s-leg"><span><i style="background:#4ade80"></i>Imam</span><span><i style="background:#fb923c"></i>Muazin</span></div></div>` +
       `<div class="s-body"><div class="mh"><div class="mh-l">${BULAN[m-1].toUpperCase()} ${y}</div><div class="mh-r">${esc(rentangHijri(key))}</div></div>` +
       `<div class="s-hd"><div>Senin</div><div>Selasa</div><div>Rabu</div><div>Kamis</div><div>Jumat</div></div>${weeks}</div>`;
