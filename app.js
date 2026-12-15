@@ -37,6 +37,9 @@ function rentangHijri(key){
   }catch(e){ return ''; }
 }
 
+// angka Arab-Indic untuk tanggal Hijriah
+const arab = n => String(n).replace(/\d/g, c => '٠١٢٣٤٥٦٧٨٩'[c]);
+
 const TODAY = todayStr();
 const cache = {};
 let cur = [];
@@ -59,6 +62,11 @@ const urutSlot = items => ['Zuhur','Ashar'].map(n => items.find(i => i.salat ===
 
 function slotHtml(it){
   return `<div class="sl"><div class="t"><small>${esc(it.salat)}</small>${esc(it.jam||'-')}</div><div class="im">${esc(it.imam)}</div><div class="mu">${esc(it.muazin)}</div></div>`;
+}
+
+// versi ringkas untuk kotak kalender (jam salat ada di baris tanggal)
+function slotCell(it){
+  return `<div class="sl"><div class="im">${esc(it.imam)}</div><div class="mu">${esc(it.muazin)}</div></div>`;
 }
 
 // jadwal terdekat (hari ini kalau ada, kalau tidak berikutnya)
@@ -117,15 +125,16 @@ async function render(){
     try{ hj = hijri(d).d; }catch(e){}
     const num = `<b>${d.getDate()}</b>`;
     const info = `<span class="pas">${pasaran(d)}</span>`;
-    const hjHtml = hj ? `<span class="hj">${hj}</span>` : '';
+    const hjHtml = hj ? `<span class="hj">${arab(hj)}</span>` : '';
     const mob = `<span class="d-mob">${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]}</span>`;
     const fri = col === 4 ? ' fri' : '';
-    if(!items) return `<div class="cell libur${fri}"><div class="ch">${num}${mob}${hjHtml}</div>${info}<span class="lb">Tidak ada jadwal</span></div>`;
+    if(!items) return `<div class="cell libur${fri}"><div class="ch">${num}${mob}${info}${hjHtml}</div><span class="lb">Tidak ada jadwal</span></div>`;
     let cls = 'cell' + fri, tag = '';
     if(tgl < TODAY) cls += ' past';
     if(tgl === first){ cls += ' first'; tag = tgl === TODAY ? 'HARI INI' : 'BERIKUTNYA'; }
     if(q){ cls += items.some(i => (i.imam+' '+i.muazin).toLowerCase().includes(q)) ? ' hit' : ' dim'; }
-    return `<div class="${cls}"><div class="ch">${num}${mob}${tag?`<span class="tag">${tag}</span>`:''}${hjHtml}</div>${info}${urutSlot(items).map(slotHtml).join('')}</div>`;
+    const wt = urutSlot(items).map(i => `<span class="wt"><small>${esc(i.salat)}</small>${esc(i.jam||'-')}</span>`).join('');
+    return `<div class="${cls}"><div class="ch">${num}${mob}${info}${wt}${tag?`<span class="tag">${tag}</span>`:''}${hjHtml}</div>${urutSlot(items).map(slotCell).join('')}</div>`;
   };
 
   const y = +key.slice(0,4), m = +key.slice(5,7);
