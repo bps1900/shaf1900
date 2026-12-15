@@ -64,9 +64,9 @@ function slotHtml(it){
   return `<div class="sl"><div class="t"><small>${esc(it.salat)}</small>${esc(it.jam||'-')}</div><div class="im">${esc(it.imam)}</div><div class="mu">${esc(it.muazin)}</div></div>`;
 }
 
-// versi ringkas untuk kotak kalender (jam salat ada di baris tanggal)
+// slot di kotak kalender: jam di kiri, lalu imam & muazin
 function slotCell(it){
-  return `<div class="sl"><div class="im">${esc(it.imam)}</div><div class="mu">${esc(it.muazin)}</div></div>`;
+  return slotHtml(it);
 }
 
 // jadwal terdekat (hari ini kalau ada, kalau tidak berikutnya)
@@ -133,8 +133,7 @@ async function render(){
     if(tgl < TODAY) cls += ' past';
     if(tgl === first){ cls += ' first'; tag = tgl === TODAY ? 'HARI INI' : 'BERIKUTNYA'; }
     if(q){ cls += items.some(i => (i.imam+' '+i.muazin).toLowerCase().includes(q)) ? ' hit' : ' dim'; }
-    const wt = urutSlot(items).map(i => `<span class="wt"><small>${esc(i.salat)}</small>${esc(i.jam||'-')}</span>`).join('');
-    return `<div class="${cls}"><div class="ch">${num}${mob}${info}${wt}${tag?`<span class="tag">${tag}</span>`:''}${hjHtml}</div>${urutSlot(items).map(slotCell).join('')}</div>`;
+    return `<div class="${cls}"><div class="ch">${num}${mob}${info}${tag?`<span class="tag">${tag}</span>`:''}${hjHtml}</div>${urutSlot(items).map(slotCell).join('')}</div>`;
   };
 
   const y = +key.slice(0,4), m = +key.slice(5,7);

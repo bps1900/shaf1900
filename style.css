@@ -21,8 +21,8 @@ main{padding:10px 12px 24px;width:100%}
 .banner small{font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.9}
 .banner h2{font-size:19px;font-weight:700;margin-bottom:6px}
 .bn-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.banner .sl{background:rgba(255,255,255,.12);padding:6px;border-radius:10px;grid-template-columns:44px 1fr 1fr}
-.banner .t{color:#fff;flex-direction:column;gap:0}
+.banner .sl{background:rgba(255,255,255,.12);padding:6px;border-radius:10px}
+.banner .t{color:#fff}
 .banner .im{background:#86efac}.banner .mu{background:#fdba74}
 
 /* toolbar */
@@ -36,46 +36,44 @@ main{padding:10px 12px 24px;width:100%}
 .legend .li{background:#4ade80}.legend .lm{background:#fb923c}
 
 /* kalender: header bulan */
-.mh{display:flex;align-items:stretch;background:var(--sky);border-radius:12px;overflow:hidden;margin-bottom:10px;min-height:54px}
-.mh-l{background:var(--navy);color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:800;letter-spacing:.02em;padding:6px 52px 6px 18px;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%);margin-right:-20px;line-height:1.1}
-.mh-r{flex:1;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:flex-end;padding:0 18px;text-align:right}
+.mh{display:flex;align-items:stretch;background:var(--sky);border-radius:10px;overflow:hidden;margin-bottom:6px;min-height:42px}
+.mh-l{background:var(--navy);color:#fff;font-size:22px;font-weight:800;letter-spacing:.02em;padding:4px 44px 4px 14px;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);margin-right:-16px;line-height:1.1}
+.mh-r{flex:1;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;text-align:right}
 
 /* kalender: nama hari */
-.hd,.wk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.hd{margin-bottom:6px}
-.hd div{background:var(--sky);color:#fff;border-radius:10px;text-align:center;font-weight:700;padding:6px 0;letter-spacing:.04em;text-transform:uppercase;font-size:14px;box-shadow:0 0 0 2px #fff inset}
+.hd,.wk{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.hd{margin-bottom:4px}
+.hd div{background:var(--sky);color:#fff;border-radius:8px;text-align:center;font-weight:700;padding:3px 0;letter-spacing:.04em;text-transform:uppercase;font-size:12px;box-shadow:0 0 0 2px #fff inset}
 .hd div:nth-child(5){background:var(--green)}
-.wk{margin-bottom:6px}
+.wk{margin-bottom:4px}
 
 /* kalender: kotak tanggal */
-.cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 6px 6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 5px 5px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .cell.blank{background:repeating-linear-gradient(45deg,#e8ebf2,#e8ebf2 6px,#dfe3ec 6px,#dfe3ec 12px);border-color:transparent}
 .cell.libur{background:#f6f7fb}
 .cell.libur .ch b{color:var(--red)}
-.cell .lb{font-size:11px;color:var(--mut);margin-top:2px}
+.cell .lb{font-size:11px;color:var(--mut)}
 .cell.past{opacity:.6}
 .cell.dim{opacity:.3}
 .cell.hit{box-shadow:0 0 0 2px var(--orange)}
 .cell.first{border:2px solid var(--blue);box-shadow:0 4px 14px rgba(42,125,225,.28);background:#f3f8ff}
-.ch{display:flex;align-items:center;flex-wrap:wrap;gap:1px 7px}
-.ch b{font-size:28px;font-weight:800;color:var(--txt);line-height:1}
+.ch{display:flex;align-items:center;gap:6px}
+.ch b{font-size:24px;font-weight:800;color:var(--txt);line-height:1}
 .cell.fri:not(.libur) .ch b{color:var(--green)}
-.ch .hj{margin-left:auto;font-size:19px;font-weight:700;color:var(--red);line-height:1}
-.wt{font-size:11.5px;font-weight:700;color:var(--green);white-space:nowrap}
-.wt small{font-size:9px;font-weight:600;color:var(--mut);text-transform:uppercase;margin-right:3px}
+.ch .hj{margin-left:auto;font-size:17px;font-weight:700;color:var(--red);line-height:1}
 .ch .tag{margin-left:auto;background:var(--orange);color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 8px;order:2}
 .ch .tag + .hj{margin-left:6px}
-.pas{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--red)}
+.pas{font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--red)}
 .cell.fri .pas{color:var(--green)}
 .d-mob{display:none}
 
 /* slot salat di dalam kotak */
-.sl{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:stretch}
-.t{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;font-size:12px;font-weight:700;color:var(--green);line-height:1.15;margin-top:2px}
-.t small{font-size:10px;font-weight:600;color:var(--mut);text-transform:uppercase}
+.sl{display:grid;grid-template-columns:58px 1fr 1fr;gap:3px;align-items:stretch}
+.t{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:15px;font-weight:700;color:var(--green);line-height:1.1}
+.t small{font-size:9px;font-weight:600;color:var(--mut);text-transform:uppercase}
 .banner .t small{color:#dbe8ff}
-.banner .t{grid-column:auto;align-items:center;justify-content:center;margin-top:0}
-.im,.mu{border-radius:7px;padding:4px 6px;font-size:12.5px;font-weight:600;display:flex;align-items:center;word-break:break-word;color:var(--txt)}
+.banner .t{color:#fff}
+.im,.mu{border-radius:6px;padding:3px 5px;font-size:12px;font-weight:600;display:flex;align-items:center;word-break:break-word;color:var(--txt)}
 .im{background:var(--imam)}.mu{background:var(--muazin)}
 .kosong{text-align:center;color:var(--mut);padding:24px}
 
@@ -88,12 +86,12 @@ main{padding:10px 12px 24px;width:100%}
   .nav{flex:1}.nav input{flex:1;width:auto}
   .bar input.cari{flex:1 1 100%;order:3}
   .legend{order:2}
-  .mh-l{font-size:22px;padding-right:40px}
+  .mh-l{font-size:18px;padding-right:34px}
   .mh-r{font-size:12px;padding:0 10px}
   .hd{display:none}
   .wk{grid-template-columns:1fr;gap:6px;margin-bottom:10px}
   .cell.blank{display:none}
   .d-mob{display:inline;font-size:13px;font-weight:600;color:var(--mut);align-self:center}
-  .ch b{font-size:26px}
+  .ch b{font-size:22px}
   .ch .hj{align-self:center}
 }

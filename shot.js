@@ -22,8 +22,8 @@
   #shotRoot .s-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px}
 
   /* header bulan */
-  #shotRoot .mh{display:flex;align-items:stretch;background:#0ea5e9;border-radius:16px;overflow:hidden;min-height:92px}
-  #shotRoot .mh-l{background:#0f3d8f;color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:56px;font-weight:800;letter-spacing:.02em;padding:6px 110px 6px 36px;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 60px) 100%,0 100%);margin-right:-40px}
+  #shotRoot .mh{display:flex;align-items:stretch;background:#0ea5e9;border-radius:16px;overflow:hidden;min-height:80px}
+  #shotRoot .mh-l{background:#0f3d8f;color:#fff;font-size:50px;font-weight:800;letter-spacing:.02em;padding:6px 110px 6px 36px;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 60px) 100%,0 100%);margin-right:-40px}
   #shotRoot .mh-r{flex:1;color:#fff;font-weight:700;font-size:36px;display:flex;align-items:center;justify-content:flex-end;padding:0 36px;text-align:right}
 
   /* nama hari + kotak */
@@ -31,21 +31,21 @@
   #shotRoot .s-wk{flex:1}
   #shotRoot .s-hd div{background:#0ea5e9;color:#fff;border-radius:12px;text-align:center;font-weight:700;font-size:28px;padding:6px 0;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 0 0 3px #fff inset}
   #shotRoot .s-hd div:nth-child(5){background:#16a34a}
-  #shotRoot .c{background:#fff;border-radius:14px;padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px;border:2px solid #e3e8f2}
+  #shotRoot .c{background:#fff;border-radius:14px;padding:6px 8px 8px;display:flex;flex-direction:column;gap:5px;border:2px solid #e3e8f2}
   #shotRoot .c.blank{background:transparent;border-color:transparent}
   #shotRoot .c.off{background:#f6f7fb}
   #shotRoot .c.off .dh b{color:#dc2626}
   #shotRoot .c.off .lb{font-size:24px;color:#64748b;margin-top:4px}
   #shotRoot .dh{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px}
-  #shotRoot .dh b{font-size:52px;font-weight:800;color:#0f172a;line-height:1}
+  #shotRoot .dh b{font-size:46px;font-weight:800;color:#0f172a;line-height:1}
   #shotRoot .c.fri:not(.off) .dh b{color:#16a34a}
   #shotRoot .pas{font-size:19px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#dc2626}
   #shotRoot .c.fri .pas{color:#16a34a}
-  #shotRoot .wt{font-size:23px;font-weight:700;color:#16a34a;white-space:nowrap}
-  #shotRoot .wt small{font-size:16px;font-weight:600;color:#64748b;text-transform:uppercase;margin-right:5px}
+  #shotRoot .tm{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:32px;font-weight:700;color:#16a34a;line-height:1.05}
+  #shotRoot .tm small{font-size:17px;font-weight:600;color:#64748b;text-transform:uppercase}
   #shotRoot .hj{margin-left:auto;font-size:40px;font-weight:700;color:#dc2626;line-height:1}
-  #shotRoot .sl{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:stretch}
-  #shotRoot .im,#shotRoot .mu{border-radius:9px;padding:5px 10px;font-size:25px;font-weight:600;display:flex;align-items:center;word-break:break-word}
+  #shotRoot .sl{display:grid;grid-template-columns:104px 1fr 1fr;gap:6px;align-items:stretch}
+  #shotRoot .im,#shotRoot .mu{border-radius:9px;padding:4px 8px;font-size:24px;font-weight:600;display:flex;align-items:center;word-break:break-word}
   #shotRoot .im{background:#c6efd3}
   #shotRoot .mu{background:#ffddb3}
   `;
@@ -82,9 +82,8 @@
       const hjH = `<span class="hj">${hj}</span>`;
       if(!items) return `<div class="c off${fri}"><div class="dh">${num}${hjH}</div><div class="lb">Tidak ada jadwal</div></div>`;
       const slots = urutSlot(items);
-      const wt = slots.map(it => `<span class="wt"><small>${esc(it.salat)}</small>${esc(it.jam||'-')}</span>`).join('');
-      const names = slots.map(it => `<div class="sl"><div class="im">${esc(it.imam)}</div><div class="mu">${esc(it.muazin)}</div></div>`).join('');
-      return `<div class="c${fri}"><div class="dh">${num}${wt}${hjH}</div>${names}</div>`;
+      const names = slots.map(it => `<div class="sl"><div class="tm"><small>${esc(it.salat)}</small>${esc(it.jam||'-')}</div><div class="im">${esc(it.imam)}</div><div class="mu">${esc(it.muazin)}</div></div>`).join('');
+      return `<div class="c${fri}"><div class="dh">${num}${hjH}</div>${names}</div>`;
     };
     const weeks = susunMinggu(key).map(w => `<div class="s-wk">${w.map((t,i) => cell(t,i)).join('')}</div>`).join('');
     return `<div class="s-top"><div class="s-brand"><img src="icon.png" alt="" onerror="this.style.display='none'"><h1>Jadwal Petugas Mushola Asyakirin</h1></div>` +
