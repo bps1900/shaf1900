@@ -29,7 +29,7 @@
   /* nama hari + kotak */
   #shotRoot .s-hd,#shotRoot .s-wk{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
   #shotRoot .s-wk{flex:1}
-  #shotRoot .s-hd div{background:#0ea5e9;color:#fff;border-radius:12px;text-align:center;font-weight:700;font-size:28px;padding:6px 0;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 0 0 3px #fff inset}
+  #shotRoot .s-hd div{background:#0ea5e9;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;height:52px;font-weight:700;font-size:28px;line-height:1;letter-spacing:.05em;text-transform:uppercase}
   #shotRoot .s-hd div:nth-child(5){background:#16a34a}
   #shotRoot .c{background:#fff;border-radius:14px;padding:6px 8px 8px;display:flex;flex-direction:column;gap:5px;border:2px solid #e3e8f2}
   #shotRoot .c.blank{background:transparent;border-color:transparent}
