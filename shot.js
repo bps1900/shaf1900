@@ -83,6 +83,7 @@
       const num = `<b>${d.getDate()}</b><span class="pas">${pasaran(d)}</span>`;
       const hjH = `<span class="hj">${hj}</span>`;
       if(!items) return `<div class="c off${fri}"><div class="dh">${num}${hjH}</div><div class="lb">Tidak ada jadwal</div></div>`;
+      if(items[0].wfa) return `<div class="c off${fri}"><div class="dh">${num}${hjH}</div><div class="lb">WFA · jadwal kosong</div></div>`;
       const slots = urutSlot(items);
       const names = slots.map(it => `<div class="sl"><div class="tm"><small>${esc(it.salat)}</small>${esc(it.jam||'-')}</div><div class="im">${esc(it.imam)}</div><div class="mu">${esc(it.muazin)}</div></div>`).join('');
       return `<div class="c${fri}"><div class="dh">${num}${hjH}</div>${names}</div>`;

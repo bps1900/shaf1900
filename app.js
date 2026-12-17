@@ -77,7 +77,7 @@ function cariNext(){
       const d = parse(TODAY);
       for(let k=0; k<3; k++){
         const key = keyBulan(new Date(d.getFullYear(), d.getMonth()+k, 1));
-        const g = group(await getMonth(key)).find(g => g.tgl >= TODAY);
+        const g = group(await getMonth(key)).find(g => g.tgl >= TODAY && !g.items[0].wfa);
         if(g) return g;
       }
     }catch(e){}
@@ -129,6 +129,7 @@ async function render(){
     const mob = `<span class="d-mob">${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]}</span>`;
     const fri = col === 4 ? ' fri' : '';
     if(!items) return `<div class="cell libur${fri}"><div class="ch">${num}${mob}${info}${hjHtml}</div><span class="lb">Tidak ada jadwal</span></div>`;
+    if(items[0].wfa) return `<div class="cell libur${fri}${tgl < TODAY ? ' past' : ''}"><div class="ch">${num}${mob}${info}${hjHtml}</div><span class="lb">WFA · jadwal kosong</span></div>`;
     let cls = 'cell' + fri, tag = '';
     if(tgl < TODAY) cls += ' past';
     if(tgl === first){ cls += ' first'; tag = tgl === TODAY ? 'HARI INI' : 'BERIKUTNYA'; }

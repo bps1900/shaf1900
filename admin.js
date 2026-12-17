@@ -44,7 +44,7 @@ async function login(){
     if(r.error){ pin=''; $('loginMsg').textContent=r.error; }
     else{
       daftar=r.petugas||[]; asli=daftar.slice(); imamSet=new Set(r.imamSaja||[]); dirty=false;
-      renderDaftar(); setMsg(''); showStep(true);
+      renderDaftar(); renderWfa(r.wfa||[]); setMsg(''); showStep(true);
     }
   }catch(e){ pin=''; $('loginMsg').textContent=e.message || 'Gagal terhubung ke server'; }
   b.disabled=false; b.textContent='Masuk';
@@ -143,7 +143,7 @@ $('btnAcak').onclick = () => {
     const r = await api({aksi:'acak', bulan:b});
     if(r.error) throw new Error(r.error);
     const lb = (r.libur||[]).map(t => t.slice(8)).join(', ');
-    setMsg('Jadwal '+b+' diacak ('+r.jumlah+' slot terisi)' + (lb ? '. Dilewati karena terbaca libur (tgl): '+lb : ''), true);
+    setMsg('Jadwal '+b+' diacak ('+r.jumlah+' slot terisi)' + (lb ? '. Dilewati karena libur/WFA (tgl): '+lb : ''), true);
   });
 };
 $('btnTes').onclick = () => jalankan($('btnTes'),'Mengirim…', async () => {
@@ -152,6 +152,44 @@ $('btnTes').onclick = () => jalankan($('btnTes'),'Mengirim…', async () => {
   if(r.status===false) throw new Error('Ditolak: '+(r.reason||'gagal'));
   setMsg('Pesan tes terkirim ke grup dummy', true);
 });
+
+// ---------- hari WFA ----------
+const hariIniStr = () => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+$('wfaDari').min = $('wfaSampai').min = hariIniStr();
+$('wfaDari').onchange = () => { const a = $('wfaDari').value; if(!$('wfaSampai').value || $('wfaSampai').value < a) $('wfaSampai').value = a; };
+
+// hanya tampilkan WFA hari ini dan ke depan
+function renderWfa(list){
+  const mulai = hariIniStr();
+  const aktif = list.filter(t => t >= mulai);
+  $('wfaList').innerHTML = aktif.length
+    ? aktif.map(t => `<span class="chip im">${tglPendek(t)}<button data-w="${esc(t)}" aria-label="Batalkan WFA" title="Batalkan WFA">✕</button></span>`).join('')
+    : '<span class="hint">Belum ada hari WFA</span>';
+}
+
+$('btnWfa').onclick = () => {
+  const dari = $('wfaDari').value, sampai = $('wfaSampai').value || dari;
+  if(!dari){ setMsg('Pilih tanggal WFA dulu'); return; }
+  const rentang = dari === sampai ? tglPendek(dari) : tglPendek(dari)+' s.d. '+tglPendek(sampai);
+  if(!confirm('Tandai WFA '+rentang+'? Petugas di tanggal itu akan dihapus.')) return;
+  jalankan($('btnWfa'),'Menyimpan…', async () => {
+    const r = await api({aksi:'tambahWFA', dari, sampai});
+    if(r.error) throw new Error(r.error);
+    renderWfa(r.wfa);
+    $('wfaDari').value = $('wfaSampai').value = '';
+    setMsg(r.jumlah+' hari kerja ditandai WFA, jadwalnya dikosongkan', true);
+  });
+};
+$('wfaList').onclick = e => {
+  const btn = e.target, t = btn.dataset && btn.dataset.w;
+  if(!t || !confirm('Batalkan WFA '+tglPendek(t)+'? Petugas akan diacak lagi.')) return;
+  jalankan(btn,'…', async () => {
+    const r = await api({aksi:'hapusWFA', tanggal:t});
+    if(r.error) throw new Error(r.error);
+    renderWfa(r.wfa);
+    setMsg(r.peringatan || 'WFA '+tglPendek(t)+' dibatalkan', !r.peringatan);
+  });
+};
 
 // ---------- edit manual jadwal ----------
 let rowsEdit = [], bulanEdit = '';
